@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+        .heart-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* heart beating animation */
+        .heart {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #ff4d6d;
+            transform: rotate(-45deg);
+            animation: beat 0.8s infinite alternate;
+            box-shadow: 0 0 40px #ff4d6d;
+        }
+        .heart:before, .heart:after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+        .heart:before { top: -100px; left: 0; }
+        .heart:after { left: 100px; top: 0; }
+
+        @keyframes beat {
+            0% { transform: scale(1) rotate(-45deg); }
+            100% { transform: scale(1.15) rotate(-45deg); }
+        }
+        /* title in the middle of the heart */
+        .name {
+            position: absolute;
+            z-index: 10;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-container">
+        <div class="heart"></div>
+        <!-- Change your crush or partner's name -->
+        <div class="name">James<br>❤️</div>
+    </div>
+</body>
+</html>
